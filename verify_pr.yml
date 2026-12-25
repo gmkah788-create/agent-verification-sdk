@@ -1,0 +1,42 @@
+name: Autonomous Multi-Agent Governance & Verification Gate
+
+on:
+  pull_request:
+    branches: [ "main", "master" ]
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  verify-and-test:
+    name: Run Guardrails & Microservice Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi uvicorn httpx pytest pydantic
+
+      - name: Execute Module A Guardrail Verification
+        run: |
+          python3 /workspace/artifacts/module_a_verification_middleware.py
+
+      - name: Execute Module C GIN Backend Query Checks
+        run: |
+          python3 /workspace/artifacts/module_c_high_speed_backend.py
+
+      - name: Execute Module B GEO /llms.txt Generator Test
+        run: |
+          python3 /workspace/artifacts/module_b_ai_search_geo.py
+
+      - name: Run FastAPI Microservice Integration Tests
+        run: |
+          python3 /workspace/scratch/test_fastapi_server.py
