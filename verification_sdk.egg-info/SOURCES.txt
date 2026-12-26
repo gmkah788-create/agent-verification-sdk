@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+setup.py
+verification_sdk.py
+verification_sdk.egg-info/PKG-INFO
+verification_sdk.egg-info/SOURCES.txt
+verification_sdk.egg-info/dependency_links.txt
+verification_sdk.egg-info/requires.txt
+verification_sdk.egg-info/top_level.txt
